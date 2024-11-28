@@ -1,14 +1,22 @@
 import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { addBookAction } from '../../redux/books/actionCreators';
 import './BookForm.css';
 
 function AddBookForm() {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
+  const dispatch = useDispatch();
 
   function handleSubmit(e) {
     e.preventDefault();
     if (title && author) {
+      const newBook = {
+        title,
+        author,
+      };
       //dispatch action
+      dispatch(addBookAction(newBook));
       setTitle('');
       setAuthor('');
     }
@@ -36,9 +44,7 @@ function AddBookForm() {
             onChange={(el) => setAuthor(el.target.value)}
           />
         </div>
-        <button type="submit" onClick={(el) => console.log(el)}>
-          Add Book
-        </button>
+        <button type="submit">Add Book</button>
         <button>Add Random</button>
         <button>Add Random Book via Api</button>
       </form>
