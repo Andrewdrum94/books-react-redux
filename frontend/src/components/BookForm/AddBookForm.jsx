@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { v4 as uuidv4 } from 'uuid';
 import { addBookAction } from '../../redux/books/actionCreators';
+import booksData from '../data/books.json';
 import './BookForm.css';
 
 function AddBookForm() {
@@ -14,12 +16,23 @@ function AddBookForm() {
       const newBook = {
         title,
         author,
+        id: uuidv4(),
+        favorite: false,
       };
       //dispatch action
       dispatch(addBookAction(newBook));
       setTitle('');
       setAuthor('');
     }
+  }
+
+  function addRandomBook() {
+    const book = {
+      ...booksData[Math.floor(Math.random() * booksData.length)],
+      id: uuidv4(),
+      favorite: false,
+    };
+    dispatch(addBookAction(book));
   }
   return (
     <div className="app-block book-form">
@@ -45,7 +58,7 @@ function AddBookForm() {
           />
         </div>
         <button type="submit">Add Book</button>
-        <button>Add Random</button>
+        <button onClick={addRandomBook}>Add Random</button>
         <button>Add Random Book via Api</button>
       </form>
     </div>

@@ -7,7 +7,13 @@ function booksReducer(state = initialState, action) {
     case a.ADD_BOOK:
       return [...state, action.payload];
     case a.DELETE_BOOK:
-      return state.filter((book) => book.id !== action.payload.id);
+      return state.filter((book) => book.id !== action.payload);
+    case a.TOGGLE_BOOK:
+      return state.map((book) =>
+        book.id === action.payload
+          ? { ...book, favorite: !book.favorite }
+          : { ...book }
+      );
     default:
       return state;
   }

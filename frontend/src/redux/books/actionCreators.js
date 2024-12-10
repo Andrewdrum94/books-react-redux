@@ -13,3 +13,10 @@ export function deleteBookAction(id) {
     payload: id,
   };
 }
+
+export function toggleBook(id) {
+  return {
+    type: actionTypes.TOGGLE_BOOK,
+    payload: id,
+  };
+}

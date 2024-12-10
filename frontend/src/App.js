@@ -5,7 +5,7 @@ import Filter from './components/Filter/Filter';
 
 function App() {
   return (
-    <div className="App">
+    <div className="app">
       <header className="app-header">
         <h1>Book Library App</h1>
       </header>
