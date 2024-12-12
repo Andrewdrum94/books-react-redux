@@ -41,10 +41,11 @@ function BookList() {
       ) : (
         <ul className="book-info">
           {books.map((book, i) => (
-            <li key={book.id} className="">
+            <li key={book.id}>
               <div className="book-info">
                 {++i}. {highlightMatch(book.title, titleFilter)} by{' '}
-                <strong>{highlightMatch(book.author, authorFilter)}</strong>
+                <strong>{highlightMatch(book.author, authorFilter)}</strong> (
+                {book.source})
               </div>
               <div className="book-actions">
                 {!book.favorite ? (
