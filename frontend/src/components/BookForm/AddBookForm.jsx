@@ -1,8 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import axios from 'axios';
-import { v4 as uuidv4 } from 'uuid';
-import { addBookAction } from '../../redux/books/actionCreators';
+import { addBook, fetchBook } from '../../redux/slices/bookSlice';
 import booksData from '../data/books.json';
 import createBookWithId from '../utils/createBookWithId';
 import './BookForm.css';
@@ -16,7 +14,7 @@ function AddBookForm() {
     e.preventDefault();
     if (title && author) {
       //dispatch action
-      dispatch(addBookAction(createBookWithId({ title, author }, 'manual')));
+      dispatch(addBook(createBookWithId({ title, author }, 'manual')));
       setTitle('');
       setAuthor('');
     }
@@ -24,19 +22,13 @@ function AddBookForm() {
 
   function addRandomBook() {
     const book = booksData[Math.floor(Math.random() * booksData.length)];
-    dispatch(addBookAction(createBookWithId(book, 'random')));
+    dispatch(addBook(createBookWithId(book, 'random')));
   }
 
-  async function addRandomBookApi() {
-    try {
-      const res = await axios.get('http://localhost:4000/random-book');
-      if (res?.data?.title && res?.data?.author) {
-        dispatch(addBookAction(createBookWithId(res.data, 'API')));
-      }
-    } catch (error) {
-      console.log('Error fetching random book', error.message);
-    }
+  function addRandomBookApi() {
+    dispatch(fetchBook());
   }
+
   return (
     <div className="app-block book-form">
       <h2>Add a New Book</h2>

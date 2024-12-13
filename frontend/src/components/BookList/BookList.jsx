@@ -1,7 +1,7 @@
 import { BsBookmarkStar, BsBookmarkStarFill } from 'react-icons/bs';
 import { useDispatch, useSelector } from 'react-redux';
 import './BookList.css';
-import { deleteBookAction, toggleBook } from '../../redux/books/actionCreators';
+import { deleteBook, toggleBook } from '../../redux/slices/bookSlice';
 
 function BookList() {
   let books = useSelector((state) => state.books);
@@ -62,7 +62,7 @@ function BookList() {
                   />
                 )}
 
-                <button onClick={() => dispatch(deleteBookAction(book.id))}>
+                <button onClick={() => dispatch(deleteBook(book.id))}>
                   Delete
                 </button>
               </div>
