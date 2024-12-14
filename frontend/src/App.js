@@ -1,8 +1,8 @@
-import './App.css';
 import BookList from './components/BookList/BookList';
 import AddBookForm from './components/BookForm/AddBookForm';
 import Filter from './components/Filter/Filter';
-
+import Error from './components/error/Error';
+import './App.css';
 function App() {
   return (
     <div className="app">
@@ -18,6 +18,7 @@ function App() {
           <BookList />
         </div>
       </main>
+      <Error />
     </div>
   );
 }

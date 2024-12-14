@@ -1,7 +1,6 @@
 const express = require('express');
 const cors = require('cors');
 const bookData = require('./data/books.json');
-
 const app = express();
 
 app.use(cors());

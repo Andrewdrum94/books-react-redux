@@ -4,6 +4,7 @@ import { addBook, fetchBook } from '../../redux/slices/bookSlice';
 import booksData from '../data/books.json';
 import createBookWithId from '../utils/createBookWithId';
 import './BookForm.css';
+import { setError } from '../../redux/slices/errorSlice';
 
 function AddBookForm() {
   const [title, setTitle] = useState('');
@@ -17,6 +18,8 @@ function AddBookForm() {
       dispatch(addBook(createBookWithId({ title, author }, 'manual')));
       setTitle('');
       setAuthor('');
+    } else {
+      dispatch(setError('You must fill title and author'));
     }
   }
 
@@ -26,7 +29,7 @@ function AddBookForm() {
   }
 
   function addRandomBookApi() {
-    dispatch(fetchBook());
+    dispatch(fetchBook('http://localhost:4000/random-book'));
   }
 
   return (
@@ -53,8 +56,8 @@ function AddBookForm() {
           />
         </div>
         <button type="submit">Add Book</button>
-        <button onClick={addRandomBook}>Add Random</button>
-        <button onClick={addRandomBookApi}>Add Random Book via Api</button>
+        <button type="button" onClick={addRandomBook}>Add Random</button>
+        <button type="button" onClick={addRandomBookApi}>Add Random Book via Api</button>
       </form>
     </div>
   );
