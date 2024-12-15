@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
+import { FaSpinner } from 'react-icons/fa';
 import { addBook, fetchBook } from '../../redux/slices/bookSlice';
 import booksData from '../data/books.json';
 import createBookWithId from '../utils/createBookWithId';
@@ -9,6 +10,7 @@ import { setError } from '../../redux/slices/errorSlice';
 function AddBookForm() {
   const [title, setTitle] = useState('');
   const [author, setAuthor] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const dispatch = useDispatch();
 
   function handleSubmit(e) {
@@ -28,8 +30,13 @@ function AddBookForm() {
     dispatch(addBook(createBookWithId(book, 'random')));
   }
 
-  function addRandomBookApi() {
-    dispatch(fetchBook('http://localhost:4000/random-book'));
+  async function addRandomBookApi() {
+    try {
+      setIsLoading(true);
+      await dispatch(fetchBook('http://localhost:4000/random-book-delayed'));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -56,8 +63,19 @@ function AddBookForm() {
           />
         </div>
         <button type="submit">Add Book</button>
-        <button type="button" onClick={addRandomBook}>Add Random</button>
-        <button type="button" onClick={addRandomBookApi}>Add Random Book via Api</button>
+        <button type="button" onClick={addRandomBook}>
+          Add Random
+        </button>
+        <button type="button" onClick={addRandomBookApi} disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <span>Loading Book...</span>
+              <FaSpinner className="spinner" />
+            </>
+          ) : (
+            'Add Random Book via Api'
+          )}
+        </button>
       </form>
     </div>
   );
