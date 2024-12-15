@@ -3,7 +3,10 @@ import axios from 'axios';
 import createBookWithId from '../../components/utils/createBookWithId';
 import { setError } from './errorSlice';
 
-const initialState = [];
+const initialState = {
+  books: [],
+  isLoadingViaApi: false,
+};
 
 export const fetchBook = createAsyncThunk(
   'books/fetchBook',
@@ -13,7 +16,10 @@ export const fetchBook = createAsyncThunk(
       return res.data;
     } catch (error) {
       thunkAPI.dispatch(setError(error.message));
-      throw error;
+      // 1-й способ
+      // throw error;
+      // альтернативный способ
+      thunkAPI.rejectWithValue(error);
     }
   }
 );
@@ -23,22 +29,32 @@ const bookSlice = createSlice({
   initialState,
   reducers: {
     addBook: (state, action) => {
-      state.push(action.payload);
+      state.books.push(action.payload);
     },
     deleteBook: (state, action) => {
-      return state.filter((book) => book.id !== action.payload);
+      return {
+        ...state,
+        books: state.books.filter((book) => book.id !== action.payload),
+      };
     },
     toggleBook: (state, action) => {
-      state.forEach((book) => {
+      state.books.forEach((book) => {
         if (book.id === action.payload) book.favorite = !book.favorite;
       });
     },
   },
   // OPTION 1
   extraReducers: (builder) => {
+    builder.addCase(fetchBook.pending, (state, action) => {
+      state.isLoadingViaApi = true;
+    });
     builder.addCase(fetchBook.fulfilled, (state, action) => {
       if (action.payload.title && action.payload.author)
-        state.push(createBookWithId(action.payload, 'API'));
+        state.books.push(createBookWithId(action.payload, 'API'));
+      state.isLoadingViaApi = false;
+    });
+    builder.addCase(fetchBook.rejected, (state) => {
+      state.isLoadingViaApi = false;
     });
   },
   // OPTION 2
@@ -51,5 +67,8 @@ const bookSlice = createSlice({
 });
 
 export const { addBook, deleteBook, toggleBook } = bookSlice.actions;
+
+export const selectBooks = (state) => state.books.books;
+export const selectIsLoadingViaApi = (state) => state.books.isLoadingViaApi;
 
 export default bookSlice.reducer;
