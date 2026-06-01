@@ -1,9 +1,12 @@
-const express = require('express');
-const cors = require('cors');
-const bookData = require('./data/books.json');
+import express from 'express';
+import cors from 'cors';
+import bookData from './data/books.json' with {type: 'json'};
+import { main } from './data/db.js';
 const app = express();
 
 app.use(cors());
+
+main().catch((error) => console.log(error));
 
 function getRandomBook() {
   const randomIndex = Math.floor(Math.random() * bookData.length);
